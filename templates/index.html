@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ template.name }} Invitation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        {% if template.style == 'classic' %}
+        body { background-color: #fff8f0; color: #b5651d; }
+        h1 { font-family: "Georgia", serif; font-size: 40px; }
+        {% elif template.style == 'modern' %}
+        body { background-color: #f0f0f0; color: #333; }
+        h1 { font-family: "Helvetica", sans-serif; font-size: 36px; text-transform: uppercase; }
+        {% else %}
+        body { background-color: #ffffff; color: #000; }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <h1>{{ event_name }}</h1>
+    <p>Date: {{ event_date }}</p>
+    <p>RSVP: {{ rsvp_email }}</p>
+    <p>Template: {{ template.name }}</p>
+</body>
+</html>

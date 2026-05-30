@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Invitation</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: url("/static/birthday_bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+        }
+        .container {
+            background: rgba(255,255,255,0.9);
+            width: 500px;
+            margin: 60px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 { color: purple; }
+        label { display:block; margin-top:10px; font-weight:bold; }
+        input { width:90%; padding:8px; margin-top:5px; border:1px solid #ccc; border-radius:6px; }
+        button { margin-top:20px; padding:10px 20px; background:purple; color:white; border:none; border-radius:6px; cursor:pointer; }
+        button:hover { background:darkviolet; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create Your Birthday Invitation</h1>
+        <form action="/invite" method="POST">
+            <label>To:</label>
+            <input type="text" name="to_person" required>
+            <label>Event For:</label>
+            <input type="text" name="event_for" value="Birthday" required>
+            <label>Date:</label>
+            <input type="date" name="event_date" required>
+            <label>Time:</label>
+            <input type="time" name="event_time" required>
+            <label>Place:</label>
+            <input type="text" name="event_place" required>
+            <label>RSVP Email:</label>
+            <input type="email" name="rsvp_email" required>
+            <button type="submit">Generate Invitation</button>
+        </form>
+    </div>
+</body>
+</html>

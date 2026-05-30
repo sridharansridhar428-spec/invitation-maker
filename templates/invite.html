@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ event_for }} Invitation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            text-align: center;
+            padding: 40px;
+        }
+        .card {
+            background: white;
+            border: 2px solid #ccc;
+            border-radius: 10px;
+            padding: 30px;
+            width: 500px;
+            margin: auto;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .actions {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+
+        /* 🎨 Event-specific themes */
+        {% if event_for == "Wedding" %}
+            body { background: url("/static/wedding_bg.jpg") no-repeat center center fixed; background-size: cover; }
+            h1 { color: darkred; font-family: 'Georgia', serif; }
+        {% elif event_for == "Birthday" %}
+            body { background: url("/static/birthday_bg.jpg") no-repeat center center fixed; background-size: cover; }
+            h1 { color: purple; font-family: 'Comic Sans MS', cursive; }
+        {% elif event_for == "Party" %}
+            body { background: url("/static/party_bg.jpg") no-repeat center center fixed; background-size: cover; }
+            h1 { color: lime; font-family: 'Arial Black', sans-serif; }
+            .card { background: rgba(0,0,0,0.8); color: lime; }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>{{ event_for }} Invitation</h1>
+        <p><strong>To:</strong> {{ to_person }}</p>
+        <p><strong>Date:</strong> {{ event_date }}</p>
+        <p><strong>Time:</strong> {{ event_time }}</p>
+        <p><strong>Place:</strong> {{ event_place }}</p>
+        <p><strong>RSVP:</strong> {{ rsvp_email }}</p>
+
+        <div class="actions">
+            <!-- Download as PDF -->
+            <form action="/download_invite" method="POST" style="display:inline;">
+                <input type="hidden" name="to_person" value="{{ to_person }}">
+                <input type="hidden" name="event_for" value="{{ event_for }}">
+                <input type="hidden" name="event_date" value="{{ event_date }}">
+                <input type="hidden" name="event_time" value="{{ event_time }}">
+                <input type="hidden" name="event_place" value="{{ event_place }}">
+                <input type="hidden" name="rsvp_email" value="{{ rsvp_email }}">
+                <button type="submit">Download PDF</button>
+            </form>
+
+            <!-- Send via Email -->
+            <form action="/send_email" method="POST" style="display:inline;">
+                <input type="hidden" name="to_email" value="{{ rsvp_email }}">
+                <input type="hidden" name="subject" value="{{ event_for }} Invitation">
+                <input type="hidden" name="body" value="You are invited to {{ event_for }} on {{ event_date }} at {{ event_time }} in {{ event_place }}. RSVP: {{ rsvp_email }}">
+                <button type="submit">Send Email</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

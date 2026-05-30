@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category }} Templates</title>
+
+    {% if category == "Wedding" %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='wedding.css') }}">
+    {% elif category == "Birthday" %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='birthday.css') }}">
+    {% elif category == "Party" %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='party.css') }}">
+    {% else %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% endif %}
+</head>
+<body>
+    <h1>Choose Your {{ category }} Invitation Template</h1>
+
+    {% for template in templates %}
+    <div class="template-card">
+        <h2>{{ template.name }}</h2>
+        <form action="/invite" method="POST">
+            <input type="hidden" name="template_id" value="{{ template.id }}">
+
+            <label>To:</label>
+            <input type="text" name="to_person" required><br>
+
+            <!-- ✅ New field -->
+            <label>Event For:</label>
+            <input type="text" name="event_for" required><br>
+
+            <label>Event Date:</label>
+            <input type="date" name="event_date" required><br>
+
+            <label>Event Time:</label>
+            <input type="time" name="event_time" required><br>
+
+            <label>Event Place:</label>
+            <input type="text" name="event_place" required><br>
+
+            <label>RSVP Email:</label>
+            <input type="email" name="rsvp_email" required><br>
+
+            <button type="submit">Use This Template</button>
+        </form>
+    </div>
+    {% endfor %}
+</body>
+</html>
+
+

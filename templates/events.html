@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+</head>
+<body>
+    <!-- ✅ Show logged-in user's email -->
+    <header>
+        <p>Logged in as: {{ session['user_email'] }}</p>
+    </header>
+
+    <h1>Choose Your Event Type</h1>
+    <ul>
+        <li><a href="{{ url_for('wedding') }}">Wedding</a></li>
+        <li><a href="{{ url_for('birthday') }}">Birthday</a></li>
+        <li><a href="{{ url_for('party') }}">Party</a></li>
+    </ul>
+</body>
+</html>
